@@ -48,6 +48,15 @@ void loop() {
                 analogWrite(pwmPinB, X);
                 break;
 
+            case 'P':
+                Serial.println("Stop command received");
+                shouldExit = true;
+                analogWrite(pwmPinA, 0);
+                analogWrite(pwmPinB, 0);
+                digitalWrite(brakePinA, HIGH);
+                digitalWrite(brakePinB, HIGH);
+                break;
+
             default:
                 // Invalid command state
                 break;

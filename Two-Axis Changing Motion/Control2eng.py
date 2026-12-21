@@ -6,12 +6,11 @@ import time
 # Update this port name based on the port to which Arduino is connected
 arduino_port = "/dev/ttyUSB0"
 # Start the connection for serial communication
-ser = serial.Serial(arduino_port, 9600, timeout=2)
-
-if ser.is_open:
+try:
+    ser = serial.Serial(arduino_port, 9600, timeout=2)
     print("Connection established with Arduino.")
-else:
-    print("Connection with Arduino failed. Check the port.")
+except serial.SerialException as e:
+    print("Connection with Arduino failed. Check the port.", e)
     exit(1)
 
 def send_random_command():
@@ -38,7 +37,7 @@ except KeyboardInterrupt:
     print("Ctrl+C detected. Closing the program...")
 
 finally:
-    # Close the serial port
+    ser.write(b'P')  # stop the vehicle
     ser.close()
     print("Serial port closed.")
 

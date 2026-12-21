@@ -6,12 +6,11 @@ import random
 arduino_port = "/dev/ttyUSB0"  # Bu port ismini Arduino'nun bağlandığı porta göre güncelleyin
 
 # Arduino ile iletişim için seri portu açın
-ser = serial.Serial(arduino_port, 9600, timeout=5)
-
-if ser.is_open:
+try:
+    ser = serial.Serial(arduino_port, 9600, timeout=5)
     print("Arduino ile bağlantı kuruldu.")
-else:
-    print("Arduino ile bağlantı kurulamadı. Portu kontrol edin.")
+except serial.SerialException as e:
+    print("Arduino ile bağlantı kurulamadı. Portu kontrol edin.", e)
     exit(1)
 
 def send_random_command():
@@ -19,7 +18,7 @@ def send_random_command():
     random_command = random.choice(commands)
     ser.write(random_command.encode())
     print(f"Sent command: {random_command}")
-    random_sleep_time = random.uniform(1,8)  # 1 ile 5 saniye arasında rastgele bir süre seç
+    random_sleep_time = random.uniform(1,8)  # 1 ile 8 saniye arasında rastgele bir süre seç
     time.sleep(random_sleep_time)  # İsteğe bağlı, arduino'nun komutu işlemesi için bir süre bekleyebilirsiniz
 
 
@@ -30,11 +29,9 @@ try:
 
 except KeyboardInterrupt:
     print("\nCtrl+C algılandı. Program kapatılıyor.")
-    commands.upper() == 'P'
-            # Eğer 'Ctrl+C' tuşuna basılırsa aracı durdurur.
 
 finally:
-    # Seri portu kapat
+    ser.write(b'P')  # aracı durdur
     ser.close()
     print("Seri port kapatıldı.")
 

@@ -16,7 +16,7 @@ This git is about a robot which goes randomly in a space using **Raspberry Pi** 
 
 <details><summary>Constant Speed Forward</summary>
 
-   ## constant_speed_forward.ino:
+   ## const_speed_forward.ino:
    This one is the same thing with "changing_speed_forward.ino" but only difference is this one has a constant speed.
    ## Control2.py:
    This control code is the same, makes the robot move. Also it is communicated with Arduino and displays direction and speed varies to control the PlatformBot.
@@ -27,7 +27,7 @@ This git is about a robot which goes randomly in a space using **Raspberry Pi** 
 
    ## RPi_Deneme4.ino:
    With RPi_Deneme4.ino a simple changes have made. This one does not only goes forward, but also left and right randomly.
-   ## Control2.py:
+   ## Control2eng.py:
    This control code is the same with the other ones.
 </details>
 
